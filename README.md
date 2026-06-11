@@ -1,10 +1,16 @@
-# Design skills
+# Recursos de IA del equipo de diseño
 
-Repositorio de skills de Claude Code del equipo de diseño de Garaje de Ideas.
+Repositorio del equipo de diseño de Garaje de Ideas con recursos reutilizables para trabajar con IA: skills de Claude Code, servidores MCP y otras herramientas y materiales de valor.
 
-Una skill es una capacidad reutilizable que le enseña a Claude a ejecutar una tarea concreta con un flujo, unos inputs y unos outputs definidos: auditar una web, preparar un brief, montar un deck, analizar reseñas. En lugar de explicarle a Claude el proceso cada vez, lo empaquetas una vez y todo el equipo lo reutiliza.
+La regla es la misma para todo: lo que sirva a varias personas se empaqueta una vez aquí y el equipo lo reutiliza, en lugar de rehacerlo cada vez. Este repo es la fuente de verdad.
 
-Este repo es la fuente de verdad. Si una skill puede ser utilizada por varias personas, debe subirse aquí.
+## Qué hay en este repo
+
+- **Skills de Claude Code:** capacidades que enseñan a Claude a ejecutar una tarea concreta con un flujo, unos inputs y unos outputs definidos (auditar una web, preparar un brief, montar un deck, analizar reseñas).
+- **Servidores MCP:** integraciones que dan a la IA acceso a herramientas o datos (por ejemplo, `el-buen-agente-mcp`).
+- **Otros recursos:** prompts, plantillas, guías y utilidades que ayuden a trabajar mejor con IA.
+
+Cada recurso vive en su propia carpeta. Las secciones siguientes detallan las skills, que son el tipo más común; para un MCP u otro recurso, sigue el README de su carpeta.
 
 ## Antes de subir: no incluyas información confidencial
 
@@ -84,14 +90,13 @@ Una skill, una tarea: si una skill hace demasiadas cosas, pártela.
 Documenta los inputs: deja claro en el SKILL.md qué necesita la skill para funcionar (archivos, accesos, contexto previo).
 
 ## Estructura del repositorio
-Design-skills/
+gdi-design-skills/
 ├── README.md
-├── nombre-skill-1/
+├── nombre-skill/           # una skill (carpeta con SKILL.md)
 │   └── SKILL.md
-├── nombre-skill-2/
-│   ├── SKILL.md
-│   └── scripts/
-└── ...
+├── nombre-mcp/             # un servidor MCP (con su propio README)
+│   └── ...
+└── otros-recursos/         # prompts, plantillas, guías, utilidades
 
 ##Dudas
 Para preguntas sobre cómo crear o mejorar una skill, contacta con el equipo de
