@@ -1,0 +1,98 @@
+# Design skills
+
+Repositorio de skills de Claude Code del equipo de diseño de Garaje de Ideas.
+
+Una skill es una capacidad reutilizable que le enseña a Claude a ejecutar una tarea concreta con un flujo, unos inputs y unos outputs definidos: auditar una web, preparar un brief, montar un deck, analizar reseñas. En lugar de explicarle a Claude el proceso cada vez, lo empaquetas una vez y todo el equipo lo reutiliza.
+
+Este repo es la fuente de verdad. Si una skill puede ser utilizada por varias personas, debe subirse aquí.
+
+## Antes de subir: no incluyas información confidencial
+
+Este repositorio es público. Todo lo que subas es visible para cualquiera en internet y queda en el historial. Antes de commitear, asegúrate de que NO incluyes:
+
+- Nombres de clientes o proyectos identificables. Usa ejemplos genéricos ("Empresa Ejemplo").
+- Emails, nombres o datos personales, tuyos o de compañeros.
+- Credenciales: claves de API, tokens, contraseñas, archivos de credenciales.
+- IDs internos de Google Drive, Docs o Sheets, o rutas internas. Pásalos por variable de entorno o configuración, nunca escritos en el código.
+- Capturas o textos con datos reales de un proyecto.
+
+Usa siempre ejemplos y placeholders. Si una skill necesita un dato real para funcionar, que lo lea de una variable de entorno o de la configuración local, no del repositorio.
+
+### Guardarraíl automático
+
+El repo trae un hook que revisa lo que vas a subir y bloquea el commit si detecta emails corporativos, credenciales o nombres de cliente. Actívalo una vez después de clonar:
+
+```bash
+git config core.hooksPath .githooks
+cp .githooks/clients.txt.example .githooks/clients.txt   # luego edita y pon los clientes reales
+```
+
+La lista de clientes (`.githooks/clients.txt`) no se sube al repo, para no exponer esos nombres en un repositorio público. Si el hook salta con un falso positivo y estás seguro de que no es confidencial, puedes saltarlo con `git commit --no-verify` (con cuidado).
+
+## Cómo usar una skill
+
+1. Clona o actualiza este repo (en GitHub Desktop: `Fetch origin` o `Pull origin`).
+2. Copia la carpeta de la skill que quieras a tu directorio de skills de Claude:
+   `~/.claude/skills/`
+3. Reinicia Claude Code. La skill queda disponible y se activa sola cuando el
+   contexto encaja, o invocándola con su comando si lo tiene (ej: `/plan-dia`).
+
+Para actualizar una skill a su última versión, haz `Pull` y vuelve a copiar la carpeta.
+
+## Anatomía de una skill
+
+Cada skill es una carpeta. El único archivo obligatorio es `SKILL.md`:
+nombre-de-la-skill/
+├── SKILL.md # obligatorio: instrucciones + metadatos
+├── scripts/ # opcional: scripts de apoyo (Python, shell)
+├── templates/ # opcional: plantillas que usa la skill
+└── otros.md # opcional: documentos de apoyo que SKILL.md referencia
+
+El `SKILL.md` empieza siempre con un bloque de frontmatter entre `---`:
+```markdown
+---
+name: nombre-de-la-skill
+description: "Qué hace, cuándo usarla y con qué triggers. Una o dos frases."
+command: /nombre-de-la-skill   # opcional, solo si se invoca como comando
+---
+
+Título de la skill:
+Aquí van las instrucciones para Claude: contexto, pasos, inputs y outputs.
+La descripción es lo más importante. Claude decide si activar una skill leyendo su description. Si está vaga, la skill no se dispara cuando debería. Una buena descripción incluye:
+Qué hace la skill, en concreto.
+Cuándo usarla.
+Los triggers: frases que el usuario diría y que deberían activarla.
+
+Ejemplo de la skill competitive-research:
+"Analiza competidores de Garaje de Ideas: fichas individuales, comparativa de
+servicios y presencia sectorial. Triggers: análisis competitivo, competitive
+research, comparar con competidores, benchmark agencias."
+
+## Cómo contribuir una skill nueva:
+
+1. Haz Pull origin en GitHub Desktop para partir de la última versión.
+2. Crea una carpeta nueva con el nombre de tu skill (ver convenciones abajo).
+3. Mete dentro tu SKILL.md y los archivos de apoyo que necesite.
+4. En GitHub Desktop, escribe un mensaje de commit claro (ej: Añado skill de auditoría de accesibilidad) y pulsa Commit to main.
+5. Pulsa Push origin. Tu skill ya está disponible para todo el equipo.
+
+## Convenciones
+Nombre de carpeta: en minúsculas, palabras separadas por guion
+(plan-dia, audit-web, competitive-research). El nombre de la carpeta y el campo name del frontmatter deben coincidir.
+No subas datos sensibles: nada de claves de API, datos de clientes, información personal ni rutas privadas dentro de las skills.
+Una skill, una tarea: si una skill hace demasiadas cosas, pártela.
+Documenta los inputs: deja claro en el SKILL.md qué necesita la skill para funcionar (archivos, accesos, contexto previo).
+
+## Estructura del repositorio
+Design-skills/
+├── README.md
+├── nombre-skill-1/
+│   └── SKILL.md
+├── nombre-skill-2/
+│   ├── SKILL.md
+│   └── scripts/
+└── ...
+
+##Dudas
+Para preguntas sobre cómo crear o mejorar una skill, contacta con el equipo de
+diseño de Garaje de Ideas.

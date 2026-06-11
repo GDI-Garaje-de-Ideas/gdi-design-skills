@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+#
+# Guardarraíl: bloquea el commit si detecta información confidencial en lo que se
+# va a subir (emails corporativos, nombres de cliente, credenciales o claves).
+# Solo revisa las líneas AÑADIDAS, no el resto del archivo.
+#
+# Falso positivo legítimo: puedes saltarte el hook con  git commit --no-verify
+# (úsalo solo si estás seguro de que no es información confidencial).
+
+# La lista de clientes a vigilar NO se versiona, para no exponerla en un repo público.
+# Defínela localmente de una de estas dos formas:
+#   - variable de entorno: GUARDRAIL_CLIENTS="empresa1|empresa2"
+#   - archivo .githooks/clients.txt (ignorado por git), un patrón por línea
+# Si no hay lista, este chequeo se omite. Ver .githooks/clients.txt.example.
+root="$(git rev-parse --show-toplevel)"
+CLIENTS="${GUARDRAIL_CLIENTS:-}"
+if [ -z "$CLIENTS" ] && [ -f "$root/.githooks/clients.txt" ]; then
+  CLIENTS="$(grep -vE '^[[:space:]]*(#|$)' "$root/.githooks/clients.txt" | paste -sd '|' -)"
+fi
+
+# Solo las líneas añadidas (empiezan por +, excluyendo las cabeceras +++).
+added="$(git diff --cached --unified=0 --diff-filter=ACM -- . ':(exclude).githooks/' | grep -E '^\+' | grep -vE '^\+\+\+' || true)"
+if [ -z "$added" ]; then
+  exit 0
+fi
+
+violations=0
+flag() {
+  echo "  ERROR: $1"
+  violations=1
+}
+
+if printf '%s' "$added" | grep -qiE '[a-z0-9._%+-]+@garajedeideas\.com'; then
+  flag "email corporativo (@garajedeideas.com)"
+fi
+
+if [ -n "$CLIENTS" ] && printf '%s' "$added" | grep -qiE "(^|[^a-z])(${CLIENTS})([^a-z]|$)"; then
+  flag "posible nombre de cliente"
+fi
+
+if printf '%s' "$added" | grep -qiE '(api[_-]?key|client[_-]?secret|access[_-]?token|password)["'"'"' ]*[:=]'; then
+  flag "posible credencial (api_key / secret / token / password)"
+fi
+
+if printf '%s' "$added" | grep -qE 'AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{35}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}'; then
+  flag "posible token o clave de API"
+fi
+
+if printf '%s' "$added" | grep -qE 'BEGIN ([A-Z ]+ )?PRIVATE KEY'; then
+  flag "clave privada"
+fi
+
+# Aviso, no bloquea: IDs largos típicos de Google Drive/Docs/Sheets.
+if printf '%s' "$added" | grep -qE '(^|[^A-Za-z0-9_-])1[A-Za-z0-9_-]{30,}'; then
+  echo "  AVISO: posible ID interno de Google Drive/Docs. Revísalo (esto no bloquea)."
+fi
+
+if [ "$violations" -ne 0 ]; then
+  echo ""
+  echo "Commit bloqueado: el guardarraíl detectó posible información confidencial (arriba)."
+  echo "Quítala antes de commitear. Si es un falso positivo: git commit --no-verify"
+  exit 1
+fi
+
+exit 0

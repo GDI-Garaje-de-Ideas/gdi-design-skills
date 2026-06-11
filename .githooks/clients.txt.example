@@ -1,0 +1,9 @@
+# Lista local de nombres a vigilar por el guardarraíl (pre-commit).
+# Copia este archivo como .githooks/clients.txt (que NO se sube al repo) y pon
+# ahí los nombres reales de clientes, uno por línea. El hook bloqueará cualquier
+# commit que los contenga.
+#
+# Las líneas que empiezan por # y las vacías se ignoran.
+
+empresa-ejemplo
+otra-empresa

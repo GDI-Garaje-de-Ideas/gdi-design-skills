@@ -1,0 +1,23 @@
+# Archivos de sistema de macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Python (por si una skill trae scripts)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secretos y configuración local (nunca subir claves ni datos sensibles)
+.env
+*.local
+
+# Lista local de clientes para el guardarraíl (no versionar)
+.githooks/clients.txt
