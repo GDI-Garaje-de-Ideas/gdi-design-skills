@@ -74,13 +74,28 @@ Ejemplo de la skill competitive-research:
 servicios y presencia sectorial. Triggers: análisis competitivo, competitive
 research, comparar con competidores, benchmark agencias."
 
-## Cómo contribuir una skill nueva:
+## Cómo contribuir
 
-1. Haz Pull origin en GitHub Desktop para partir de la última versión.
-2. Crea una carpeta nueva con el nombre de tu skill (ver convenciones abajo).
-3. Mete dentro tu SKILL.md y los archivos de apoyo que necesite.
-4. En GitHub Desktop, escribe un mensaje de commit claro (ej: Añado skill de auditoría de accesibilidad) y pulsa Commit to main.
-5. Pulsa Push origin. Tu skill ya está disponible para todo el equipo.
+En los tres casos el flujo de git es el mismo: haz `Pull origin` para partir de la última versión, crea tu carpeta, y al terminar haz `Commit` y `Push origin`. Lo que cambia es qué metes dentro. Recuerda activar el guardarraíl la primera vez (ver "Antes de subir") y no incluir datos confidenciales.
+
+### Una skill
+
+1. Crea una carpeta con el nombre de la skill (ver convenciones).
+2. Dentro, un `SKILL.md` con su frontmatter (ver "Anatomía de una skill") y los archivos de apoyo que necesite (`scripts/`, `templates/`).
+3. Commit y push. Para usarla, cópiala a `~/.claude/skills/`.
+
+### Un MCP
+
+1. Crea una carpeta con el nombre del servidor MCP.
+2. Incluye el código del servidor y un `README.md` propio que explique qué hace, cómo se instala y cómo se conecta a Claude (comando de arranque y variables de entorno necesarias).
+3. No subas credenciales ni tokens: que se lean de variables de entorno, y documenta cuáles hacen falta.
+4. Commit y push.
+
+### Otros recursos
+
+1. Crea una carpeta con un nombre descriptivo (por ejemplo, `prompts-research` o `plantillas-brief`).
+2. Añade el recurso (prompt, plantilla, guía o utilidad) y un `README.md` corto que explique qué es y cómo se usa.
+3. Commit y push.
 
 ## Convenciones
 Nombre de carpeta: en minúsculas, palabras separadas por guion
